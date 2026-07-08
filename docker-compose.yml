@@ -1,0 +1,166 @@
+version: "3.9"
+
+services:
+  # ==========================================
+  # Frontend
+  # ==========================================
+  frontend:
+    build: ./frontend
+    container_name: roboshop_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - catalogue
+      - user
+      - cart
+    networks:
+      - roboshop_net
+    restart: unless-stopped
+
+  # ==========================================
+  # Backend - Node.js Services
+  # ==========================================
+  catalogue:
+    build: ./catalogue
+    container_name: roboshop_catalogue
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017/roboshop
+      - NODE_ENV=production
+      - PORT=8080
+    depends_on:
+      - mongodb
+    networks:
+      - roboshop_net
+    restart: unless-stopped
+
+  user:
+    build: ./user
+    container_name: roboshop_user
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017/roboshop
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - NODE_ENV=production
+      - PORT=8080
+    depends_on:
+      - mongodb
+      - redis
+    networks:
+      - roboshop_net
+    restart: unless-stopped
+
+  cart:
+    build: ./cart
+    container_name: roboshop_cart
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - CATALOGUE_HOST=catalogue
+      - CATALOGUE_PORT=8080
+      - NODE_ENV=production
+      - PORT=8080
+    depends_on:
+      - redis
+      - catalogue
+    networks:
+      - roboshop_net
+    restart: unless-stopped
+
+  # ==========================================
+  # Backend - Python Services
+  # ==========================================
+  shipping:
+    build: ./shipping
+    container_name: roboshop_shipping
+    environment:
+      - MYSQL_HOST=mysql
+      - MYSQL_USER=roboshop
+      - MYSQL_PASSWORD=roboshop123
+      - MYSQL_DB=roboshop
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - APP_ENV=production
+      - PORT=8080
+    depends_on:
+      - mysql
+      - rabbitmq
+    networks:
+      - roboshop_net
+    restart: unless-stopped
+
+  payment:
+    build: ./payment
+    container_name: roboshop_payment
+    environment:
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - APP_ENV=production
+      - PORT=8080
+    depends_on:
+      - rabbitmq
+    networks:
+      - roboshop_net
+    restart: unless-stopped
+
+  # ==========================================
+  # Databases & Messaging
+  # ==========================================
+  mongodb:
+    build: ./mongodb
+    container_name: roboshop_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - roboshop_net
+    restart: unless-stopped
+
+  mysql:
+    build: ./mysql
+    container_name: roboshop_mysql
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=root123
+      - MYSQL_DATABASE=roboshop
+      - MYSQL_USER=roboshop
+      - MYSQL_PASSWORD=roboshop123
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - roboshop_net
+    restart: unless-stopped
+
+  redis:
+    build: ./redis
+    container_name: roboshop_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - roboshop_net
+    restart: unless-stopped
+
+  rabbitmq:
+    build: ./rabbitmq
+    container_name: roboshop_rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - roboshop_net
+    restart: unless-stopped
+
+networks:
+  roboshop_net:
+    driver: bridge
+
+volumes:
+  mongo_data:
+  mysql_data:
+  redis_data:
+  rabbitmq_data:
