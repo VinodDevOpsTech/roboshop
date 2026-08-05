@@ -144,12 +144,24 @@
         const modalClose = document.getElementById('modalClose');
         const authForm = document.getElementById('authForm');
         const productList = document.getElementById('productList');
+        const maxDeals = document.getElementById('maxDeals');
+        const miniDeals = document.getElementById('miniDeals');
 
         if (loginBtn) loginBtn.addEventListener('click', () => openAuthModal('login'));
         if (registerBtn) registerBtn.addEventListener('click', () => openAuthModal('register'));
         if (modalClose) modalClose.addEventListener('click', closeAuthModal);
         if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
+        if (maxDeals) {
+            maxDeals.addEventListener('click', () => {
+                window.location.href = 'max-deals.html';
+            });
+        }
 
+        if (miniDeals) {
+            miniDeals.addEventListener('click', () => {
+                window.location.href = 'mini-deals.html';
+            });
+        }
         if (productList) {
             productList.addEventListener('click', async (event) => {
                 const btn = event.target.closest('button[data-action="add-to-cart"]');
