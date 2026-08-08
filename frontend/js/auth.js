@@ -68,8 +68,10 @@
                 throw new Error('Username and password are required.');
             }
             const result = await API.user.register(payload);
-            if (result && result.user && result.token) {
-                this.setSession(result.user, result.token);
+            const user = result?.data || result?.user;
+            const token = user?.token || result?.token;
+            if (user && token) {
+                this.setSession({ id: user.id, username: user.username, email: user.email }, token);
             }
             return result;
         },
@@ -84,8 +86,10 @@
                 throw new Error('Username and password are required.');
             }
             const result = await API.user.login(payload);
-            if (result && result.user && result.token) {
-                this.setSession(result.user, result.token);
+            const user = result?.data || result?.user;
+            const token = user?.token || result?.token;
+            if (user && token) {
+                this.setSession({ id: user.id, username: user.username, email: user.email }, token);
             }
             return result;
         },

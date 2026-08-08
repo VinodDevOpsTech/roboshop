@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment — MAXIFY</title>
+    <link rel="icon" type="image/png" href="images/maxify.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-payment">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/maxify.png" alt="MAXIFY" class="brand-logo">
+            </a>
+            <div class="checkout-steps">
+                <span class="step done">Bag</span>
+                <span class="step-divider"></span>
+                <span class="step done">Address</span>
+                <span class="step-divider"></span>
+                <span class="step active">Payment</span>
+            </div>
+            <div class="header-actions">
+                <button id="cartBtn" class="btn btn-cart">Bag <span id="cartCount" class="cart-count">0</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container checkout-layout">
+        <div class="payment-trust-bar">
+            <span>🔒 Secure Payment</span>
+            <span>Encrypted Transaction</span>
+            <span>Your payment details are protected</span>
+        </div>
+
+        <div class="checkout-grid payment-grid">
+            <section class="checkout-main">
+                <h1 class="page-title">Choose how to pay</h1>
+                <p class="page-subtitle">Select a payment method. You have complete control.</p>
+                <div id="paymentMethods" class="payment-methods"></div>
+                <button id="payBtn" class="btn btn-primary btn-block btn-shine btn-premium" disabled>
+                    Complete Secure Payment
+                </button>
+            </section>
+            <aside class="checkout-sidebar">
+                <div id="deliveryAddress" class="summary-card"></div>
+                <div id="orderSummary" class="summary-card"></div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/interactions.js"></script>
+</body>
+</html>

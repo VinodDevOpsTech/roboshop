@@ -9,7 +9,7 @@
 
     /**
      * Build a complete URL given a service name and a path.
-     * @param {string} service - One of 'catalogue', 'user', 'cart'.
+     * @param {string} service - One of 'catalogue', 'user', 'cart', 'payment'.
      * @param {string} path - Endpoint path (e.g. '/products').
      * @returns {string}
      */
@@ -128,6 +128,19 @@
             clear: (userId) => request(buildUrl('cart', CONFIG.endpoints.cart.clear(userId)), {
                 method: 'DELETE'
             })
+        },
+
+        payment: {
+            methods: (amount, userId) => request(
+                buildUrl('payment', CONFIG.endpoints.payment.methods(amount, userId))
+            ),
+            validate: (data) => request(buildUrl('payment', CONFIG.endpoints.payment.validate), {
+                method: 'POST', body: data
+            }),
+            pay: (userId, data) => request(buildUrl('payment', CONFIG.endpoints.payment.pay(userId)), {
+                method: 'POST', body: data
+            }),
+            saved: (userId) => request(buildUrl('payment', CONFIG.endpoints.payment.saved(userId)))
         }
     };
 

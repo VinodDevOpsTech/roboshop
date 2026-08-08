@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Bag — MAXIFY</title>
+    <link rel="icon" type="image/png" href="images/maxify.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-cart">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/maxify.png" alt="MAXIFY" class="brand-logo">
+            </a>
+            <div class="checkout-steps">
+                <span class="step active">Bag</span>
+                <span class="step-divider"></span>
+                <span class="step">Address</span>
+                <span class="step-divider"></span>
+                <span class="step">Payment</span>
+            </div>
+            <div class="header-actions">
+                <button id="cartBtn" class="btn btn-cart">Bag <span id="cartCount" class="cart-count">0</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container checkout-layout">
+        <div id="cartEmpty" class="empty-state" style="display:none;">
+            <div class="empty-icon">◈</div>
+            <h2>Your collection starts here.</h2>
+            <p>Discover curated products crafted for the MAXIFY experience.</p>
+            <a href="index.html" class="btn btn-primary btn-shine btn-premium">Explore Products</a>
+        </div>
+
+        <div id="cartContent" class="checkout-grid">
+            <section class="checkout-main">
+                <h1 class="page-title">Your Bag</h1>
+                <div id="cartItems" class="cart-items"></div>
+            </section>
+            <aside class="checkout-sidebar">
+                <div class="summary-card">
+                    <h3>Summary</h3>
+                    <div id="cartSummary"></div>
+                    <button id="checkoutBtn" class="btn btn-primary btn-block btn-shine btn-premium">Proceed to Checkout</button>
+                    <p class="trust-line">🔒 Secure checkout · Encrypted transaction</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart-page.js"></script>
+    <script src="js/interactions.js"></script>
+</body>
+</html>

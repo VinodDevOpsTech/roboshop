@@ -8,6 +8,8 @@
     const API = global.ROBOSHOP_API;
     const AUTH = global.ROBOSHOP_AUTH;
     const CART = global.ROBOSHOP_CART;
+    const UTILS = global.MAXIFY_UTILS;
+    const PRODUCTS = global.MAXIFY_PRODUCTS;
 
     /**
      * Render a list of products into the product grid.
@@ -27,13 +29,13 @@
                 <div class="product-image" aria-hidden="true">&#128722;</div>
                 <div class="product-info">
                     <h3 class="product-name">${escapeHtml(p.name || 'Untitled product')}</h3>
-                    <p class="product-price">$${Number(p.price || 0).toFixed(2)}</p>
+                    <p class="product-price">${UTILS ? UTILS.formatRupee(p.price) : '₹' + Number(p.price || 0).toLocaleString('en-IN')}</p>
                     <p class="product-description">${escapeHtml(p.description || '')}</p>
                     <button class="btn btn-primary btn-block" data-action="add-to-cart"
                         data-id="${p.id || p._id || ''}"
                         data-name="${escapeHtml(p.name || '')}"
                         data-price="${p.price || 0}">
-                        Add to Cart
+                        Add to Bag
                     </button>
                 </div>
             </article>
@@ -144,47 +146,75 @@
         const modalClose = document.getElementById('modalClose');
         const authForm = document.getElementById('authForm');
         const productList = document.getElementById('productList');
+        const productGrid = document.querySelector('.product-grid');
+        const collectionsRoot = document.getElementById('collectionsRoot');
         const maxDeals = document.getElementById('maxDeals');
         const miniDeals = document.getElementById('miniDeals');
+        const cartBtn = document.getElementById('cartBtn');
 
         if (loginBtn) loginBtn.addEventListener('click', () => openAuthModal('login'));
-        if (registerBtn) registerBtn.addEventListener('click', () => openAuthModal('register'));
+        if (registerBtn && !AUTH.isAuthenticated()) {
+            registerBtn.addEventListener('click', () => openAuthModal('register'));
+        }
         if (modalClose) modalClose.addEventListener('click', closeAuthModal);
         if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
-        if (maxDeals) {
-            maxDeals.addEventListener('click', () => {
-                window.location.href = 'max-deals.html';
-            });
-        }
+        if (cartBtn) cartBtn.addEventListener('click', () => { window.location.href = 'cart.html'; });
+        if (maxDeals) maxDeals.addEventListener('click', () => { window.location.href = 'max-deals.html'; });
+        if (miniDeals) miniDeals.addEventListener('click', () => { window.location.href = 'mini-deals.html'; });
 
-        if (miniDeals) {
-            miniDeals.addEventListener('click', () => {
-                window.location.href = 'mini-deals.html';
-            });
+        const cartHandler = async (event) => {
+            const btn = event.target.closest('[data-action="add-to-cart"]');
+            if (!btn) return;
+            try {
+                await CART.addItem({
+                    productId: btn.dataset.id,
+                    name: btn.dataset.name,
+                    price: Number(btn.dataset.price),
+                    quantity: 1
+                });
+                await refreshCartBadge();
+                btn.textContent = 'Added';
+                setTimeout(() => { btn.textContent = 'Add to Bag'; }, 1500);
+            } catch (err) {
+                alert(`Could not add to bag: ${err.message}`);
+            }
+        };
+
+        if (productList) productList.addEventListener('click', cartHandler);
+        if (productGrid) productGrid.addEventListener('click', cartHandler);
+        if (collectionsRoot && PRODUCTS) {
+            PRODUCTS.bindAddToCart(collectionsRoot);
         }
-        if (productList) {
-            productList.addEventListener('click', async (event) => {
-                const btn = event.target.closest('button[data-action="add-to-cart"]');
-                if (!btn) return;
-                try {
-                    await CART.addItem({
-                        productId: btn.dataset.id,
-                        name: btn.dataset.name,
-                        price: Number(btn.dataset.price),
-                        quantity: 1
-                    });
-                    await refreshCartBadge();
-                    btn.textContent = 'Added!';
-                    setTimeout(() => { btn.textContent = 'Add to Cart'; }, 1500);
-                } catch (err) {
-                    alert(`Could not add to cart: ${err.message}`);
-                }
-            });
-        }
+    }
+
+    function renderCollections() {
+        const root = document.getElementById('collectionsRoot');
+        if (!root || !PRODUCTS) return;
+
+        const slugs = [
+            'max-deals', 'mini-deals', 'maxify-select', 'new-arrivals',
+            'limited-edition', 'editors-picks', 'trending', 'best-sellers',
+            'just-for-you', 'exclusive-drops', 'weekend-edit', 'premium-picks',
+            'under-999', 'under-1999', 'daily-essentials', 'seasonal',
+            'member-exclusives', 'last-chance', 'coming-soon'
+        ];
+
+        root.innerHTML = slugs.map((slug) => PRODUCTS.renderCollectionSection(slug, { limit: 4 })).join('');
+        PRODUCTS.bindAddToCart(root);
+    }
+
+    function renderStaticProducts() {
+        const grid = document.querySelector('#products .product-grid');
+        if (!grid || !PRODUCTS) return;
+        grid.innerHTML = PRODUCTS.PRODUCTS.slice(0, 8).map((p) => PRODUCTS.renderProductCard(p)).join('');
+        PRODUCTS.bindAddToCart(grid);
     }
 
     document.addEventListener('DOMContentLoaded', function () {
         bindEvents();
+        if (UTILS) UTILS.bindHeaderActions();
+        renderStaticProducts();
+        renderCollections();
         loadProducts();
         refreshCartBadge();
     });

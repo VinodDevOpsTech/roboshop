@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — MAXIFY</title>
+    <link rel="icon" type="image/png" href="images/maxify.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-checkout">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/maxify.png" alt="MAXIFY" class="brand-logo">
+            </a>
+            <div class="checkout-steps">
+                <span class="step done">Bag</span>
+                <span class="step-divider"></span>
+                <span class="step active">Address</span>
+                <span class="step-divider"></span>
+                <span class="step">Payment</span>
+            </div>
+            <div class="header-actions">
+                <button id="cartBtn" class="btn btn-cart">Bag <span id="cartCount" class="cart-count">0</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container checkout-layout">
+        <div class="checkout-grid">
+            <section class="checkout-main">
+                <h1 class="page-title">Delivery Address</h1>
+                <div id="savedAddresses" class="saved-addresses"></div>
+                <form id="checkoutForm" class="checkout-form">
+                    <div class="form-row">
+                        <label for="addrName">Full Name</label>
+                        <input type="text" id="addrName" required placeholder="Your name">
+                    </div>
+                    <div class="form-row">
+                        <label for="addrPhone">Phone</label>
+                        <input type="tel" id="addrPhone" required placeholder="+91 98765 43210">
+                    </div>
+                    <div class="form-row">
+                        <label for="addrLine1">Address Line 1</label>
+                        <input type="text" id="addrLine1" required placeholder="House no., street">
+                    </div>
+                    <div class="form-row">
+                        <label for="addrLine2">Address Line 2</label>
+                        <input type="text" id="addrLine2" placeholder="Apartment, landmark (optional)">
+                    </div>
+                    <div class="form-row form-row--half">
+                        <div>
+                            <label for="addrCity">City</label>
+                            <input type="text" id="addrCity" required placeholder="City">
+                        </div>
+                        <div>
+                            <label for="addrState">State</label>
+                            <input type="text" id="addrState" required placeholder="State">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <label for="addrPincode">PIN Code</label>
+                        <input type="text" id="addrPincode" required maxlength="6" pattern="[0-9]{6}" placeholder="560001">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-shine btn-premium">Continue to Payment</button>
+                </form>
+            </section>
+            <aside class="checkout-sidebar">
+                <div class="summary-card">
+                    <h3>Order Summary</h3>
+                    <div id="checkoutSummary"></div>
+                    <p class="trust-line">Your payment details are protected</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/checkout-page.js"></script>
+    <script src="js/interactions.js"></script>
+</body>
+</html>

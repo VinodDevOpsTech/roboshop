@@ -20,15 +20,17 @@
             return {
                 catalogue: '/api/catalogue',
                 user: '/api/user',
-                cart: '/api/cart'
+                cart: '/api/cart',
+                payment: '/api/payment'
             };
         }
 
         // Fallback for local file:// testing
         return {
             catalogue: `http://${host}:8080`,
-            user: `http://${host}:8080`,
-            cart: `http://${host}:8080`
+            user: `http://${host}:8081`,
+            cart: `http://${host}:8082`,
+            payment: `http://${host}:8083`
         };
     })();
 
@@ -55,12 +57,18 @@
                 update: (userId, itemId) => `/cart/${userId}/items/${itemId}`,
                 remove: (userId, itemId) => `/cart/${userId}/items/${itemId}`,
                 clear:  (userId) => `/cart/${userId}`
+            },
+            payment: {
+                methods: (amount, userId) => `/methods?amount=${amount}&user_id=${encodeURIComponent(userId || '')}`,
+                validate: '/validate',
+                pay: (userId) => `/pay/${userId}`,
+                saved: (userId) => `/saved/${userId}`
             }
         },
         storage: {
-            user: 'roboshop_user',
-            token: 'roboshop_token',
-            cart: 'roboshop_cart'
+            user: 'maxify_user',
+            token: 'maxify_token',
+            cart: 'maxify_cart'
         },
         requestTimeoutMs: 15000
     });

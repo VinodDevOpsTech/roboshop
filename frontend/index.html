@@ -6,19 +6,18 @@
 
     <title>MAXIFY</title>
 
-    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="icon" type="image/png" href="images/maxify.png">
 
     <link rel="stylesheet" href="css/style.css">
 </head>
     <body>
         <div class="announcement-bar">
-    🚚 Free Shipping on Orders Above ₹999 | 🔒 100% Secure Payments | ⭐ Trusted by 1 Million+ Customers
-    </div>
+    Free shipping on orders above ₹999 · Secure payments · Trusted by 1 million+ customers
+        </div>
         <header class="site-header">
         <div class="container header-inner">
             <a href="index.html" class="brand">
-                <img src="images/logo.png" alt="MAXIFY Logo" class="brand-logo">
-                <span class="brand-name">MAXIFY</span>
+                <img src="images/maxify.png" alt="MAXIFY Logo" class="brand-logo">
             </a>
             <div class="search-section">
                 <div class="search-box">
@@ -81,97 +80,44 @@
                 fashion, home, sports, and beauty—all in one place.
             </p>
             <button
-                class="btn btn-cta"
+                class="btn btn-cta btn-shine btn-premium"
                 onclick="
                 document
-                    .getElementById('products')
+                    .getElementById('collectionsRoot')
                     .scrollIntoView({ behavior: 'smooth' })
                 "
             >
-                Experience Luxury
+                Explore Collections
             </button>
             </div>
         </section>
 <section id="products" class="container section">
     <h2 class="section-title">Featured Products</h2>
+    <div class="product-grid"></div>
+</section>
 
-    <div class="product-grid">
-
-        <div class="product-card">
-            <img src="images/iphone.jpg" alt="iPhone 16 Pro">
-            <div class="product-info">
-                <h3>iPhone 16 Pro</h3>
-                <p class="product-price">₹1,19,999</p>
-                <button class="btn btn-primary btn-block">Add to Cart</button>
-            </div>
+<section id="deals" class="container section deals-editorial">
+    <div class="max-deals-banner editorial-banner" id="maxDeals">
+        <div class="editorial-content">
+            <span class="deal-badge">Limited Time</span>
+            <h2>MAX Deals</h2>
+            <p>Major premium offers. Unmissable moments.</p>
+            <span class="countdown" id="maxCountdown">Ends in 02:14:33</span>
+            <span class="btn btn-outline btn-shine">Explore MAX Deals</span>
         </div>
-
-        <div class="product-card">
-            <img src="images/macbook.jpg" alt="MacBook Air">
-            <div class="product-info">
-                <h3>MacBook Air M4</h3>
-                <p class="product-price">₹1,09,999</p>
-                <button class="btn btn-primary btn-block">Add to Cart</button>
-            </div>
+    </div>
+    <div class="mini-deals-banner editorial-banner editorial-banner--mini" id="miniDeals">
+        <div class="editorial-content">
+            <h2>MINI Deals</h2>
+            <p>Small prices. Unexpected finds.</p>
+            <span class="btn btn-outline btn-shine">Discover MINI Deals</span>
         </div>
-
-        <div class="product-card">
-            <img src="images/headphones.jpg" alt="Sony Headphones">
-            <div class="product-info">
-                <h3>Sony WH-1000XM5</h3>
-                <p class="product-price">₹29,990</p>
-                <button class="btn btn-primary btn-block">Add to Cart</button>
-            </div>
-        </div>
-
-        <div class="product-card">
-            <img src="images/watch.jpg" alt="Apple Watch">
-            <div class="product-info">
-                <h3>Apple Watch Ultra 2</h3>
-                <p class="product-price">₹89,900</p>
-                <button class="btn btn-primary btn-block">Add to Cart</button>
-            </div>
-        </div>
-
-        <div class="product-card">
-            <img src="images/camera.jpg" alt="Canon Camera">
-            <div class="product-info">
-                <h3>Canon EOS R10</h3>
-                <p class="product-price">₹94,999</p>
-                <button class="btn btn-primary btn-block">Add to Cart</button>
-            </div>
-        </div>
-
-        <div class="product-card">
-            <img src="images/speaker.jpg" alt="JBL Speaker">
-            <div class="product-info">
-                <h3>JBL Charge 5</h3>
-                <p class="product-price">₹14,999</p>
-                <button class="btn btn-primary btn-block">Add to Cart</button>
-            </div>
-        </div>
-        <div class="product-card">
-            <img src="images/ps5.jpg" alt="PlayStation 5">
-            <div class="product-info">
-                <h3>PlayStation 5 Slim</h3>
-                <p class="product-price">₹49,990</p>
-                <button class="btn btn-primary btn-block">Add to Cart</button>
-            </div>
-        </div>
-
-        <div class="product-card">
-            <img src="images/airpods.jpg" alt="Apple AirPods Pro">
-            <div class="product-info">
-                <h3>Apple AirPods Pro (2nd Gen)</h3>
-                <p class="product-price">₹24,900</p>
-                <button class="btn btn-primary btn-block">Add to Cart</button>
-            </div>
-        </div>
-
     </div>
 </section>
 
-<section id="categories" class="container section">
+<div id="collectionsRoot" class="collections-root"></div>
+
+        <section id="categories" class="container section">
     <h2 class="section-title">Shop by Category</h2>
 
     <div class="category-grid">
@@ -202,22 +148,6 @@
         </a>
 
     </div>
-</section>
-
-        <section id="deals" class="container section">
-            <h2 class="section-title">Exclusive Deals</h2>
-
-            <div class="deals-container">
-                <div id="maxDeals" class="deal-banner float-card">
-                    <h3>MAX Deals</h3>
-                    <p>Unbeatable discounts on top brands.</p>
-                </div>
-
-                <div id="miniDeals" class="deal-banner float-card">
-                    <h3>MINI Deals</h3>
-                    <p>Small prices. Big smiles.</p>
-                </div>
-            </div>
         </section>
         </main>
 
@@ -225,7 +155,7 @@
         <div class="container footer-inner">
             <div class="footer-col">
             <h4>MAXIFY</h4>
-            <p>Modern e-commerce built with microservices.</p>
+            <p>Premium curated commerce. Less clutter. More quality.</p>
             </div>
             <div class="footer-col">
             <h4>Customer Service</h4>
@@ -239,17 +169,15 @@
             <h4>Follow Us</h4>
             <ul>
                 <li><a href="#">Twitter</a></li>
-                <li><a href="#">Facebook</a></li>
                 <li><a href="#">Instagram</a></li>
             </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2024 MAXIFY. All rights reserved.</p>
+            <p>&copy; 2026 MAXIFY. All rights reserved.</p>
         </div>
         </footer>
 
-        <!-- Authentication Modal -->
         <div id="authModal" class="modal" aria-hidden="true">
         <div class="modal-content">
             <span class="modal-close" id="modalClose">&times;</span>
@@ -257,15 +185,8 @@
             <form id="authForm" class="auth-form">
             <input type="text" id="username" placeholder="Username" required />
             <input type="email" id="email" placeholder="Email" />
-            <input
-                type="password"
-                id="password"
-                placeholder="Password"
-                required
-            />
-            <button type="submit" class="btn btn-primary btn-block">
-                Submit
-            </button>
+            <input type="password" id="password" placeholder="Password" required />
+            <button type="submit" class="btn btn-primary btn-block btn-shine">Submit</button>
             </form>
         </div>
         </div>
@@ -274,6 +195,24 @@
         <script src="js/api.js"></script>
         <script src="js/auth.js"></script>
         <script src="js/cart.js"></script>
+        <script src="js/utils.js"></script>
+        <script src="js/products.js"></script>
+        <script src="js/checkout.js"></script>
         <script src="js/app.js"></script>
+        <script src="js/interactions.js"></script>
+        <script>
+            (function () {
+                const el = document.getElementById('maxCountdown');
+                if (!el) return;
+                let seconds = 8040;
+                setInterval(function () {
+                    seconds = Math.max(0, seconds - 1);
+                    const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+                    const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+                    const s = String(seconds % 60).padStart(2, '0');
+                    el.textContent = 'Ends in ' + h + ':' + m + ':' + s;
+                }, 1000);
+            })();
+        </script>
     </body>
 </html>

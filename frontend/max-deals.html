@@ -3,81 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAX Deals</title>
+<title>MAX Deals — MAXIFY</title>
+<link rel="icon" type="image/png" href="images/maxify.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
-
-<body>
-
+<body class="page-max-deals">
 <header class="site-header">
     <div class="container header-inner">
-            <a href="index.html" class="brand">
-                <img src="images/logo.png" alt="MAXIFY Logo" class="brand-logo">
-                <span class="brand-name">MAXIFY</span>
-            </a>
-
-        <a href="index.html" class="btn btn-primary">
-            ← Back to Home
+        <a href="index.html" class="brand">
+            <img src="images/maxify.png" alt="MAXIFY" class="brand-logo">
         </a>
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" placeholder="Search products...">
+                <button class="search-btn">Search</button>
+            </div>
+        </div>
+        <div class="header-actions">
+            <a href="index.html" class="btn btn-outline">Home</a>
+            <button id="cartBtn" class="btn btn-cart">Bag <span id="cartCount" class="cart-count">0</span></button>
+        </div>
     </div>
 </header>
 
-<section class="hero" style="padding:70px 0;">
-    <div class="container">
-        <h1>🔥 MAX Deals</h1>
-        <p>Save up to 80% on premium brands.</p>
+<section class="editorial-hero max-deals-hero">
+    <div class="container editorial-hero-inner">
+        <span class="deal-badge">Limited Time</span>
+        <h1>MAX Deals</h1>
+        <p>Major premium offers. Curated for those who expect more.</p>
+        <span class="countdown" id="maxCountdown">Ends in 02:14:33</span>
     </div>
 </section>
 
 <section class="container section">
-
-<h2 class="section-title">Today's Biggest Offers</h2>
-
-<div class="product-grid">
-
-<div class="product-card">
-<div class="product-image">📱</div>
-<div class="product-info">
-<h3>iPhone 16 Pro</h3>
-<p class="product-price">₹99,999</p>
-<p>Was ₹1,29,999 • 23% OFF</p>
-<button class="btn btn-primary btn-block">Buy Now</button>
-</div>
-</div>
-
-<div class="product-card">
-<div class="product-image">💻</div>
-<div class="product-info">
-<h3>MacBook Air M4</h3>
-<p class="product-price">₹1,09,999</p>
-<p>Was ₹1,34,999 • 18% OFF</p>
-<button class="btn btn-primary btn-block">Buy Now</button>
-</div>
-</div>
-
-<div class="product-card">
-<div class="product-image">⌚</div>
-<div class="product-info">
-<h3>Apple Watch</h3>
-<p class="product-price">₹29,999</p>
-<p>Flat 40% OFF</p>
-<button class="btn btn-primary btn-block">Buy Now</button>
-</div>
-</div>
-
-<div class="product-card">
-<div class="product-image">🎧</div>
-<div class="product-info">
-<h3>Sony Headphones</h3>
-<p class="product-price">₹7,999</p>
-<p>Flat 55% OFF</p>
-<button class="btn btn-primary btn-block">Buy Now</button>
-</div>
-</div>
-
-</div>
-
+    <div id="maxDealsGrid" class="product-grid"></div>
 </section>
 
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/products.js"></script>
+<script src="js/interactions.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('maxDealsGrid');
+    const items = MAXIFY_PRODUCTS.getByCollection('max-deals');
+    grid.innerHTML = items.map(p => MAXIFY_PRODUCTS.renderProductCard(p)).join('');
+    MAXIFY_PRODUCTS.bindAddToCart(grid);
+    MAXIFY_UTILS.bindHeaderActions();
+    MAXIFY_UTILS.refreshCartBadge();
+});
+</script>
 </body>
 </html>

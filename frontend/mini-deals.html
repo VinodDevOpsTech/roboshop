@@ -3,85 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MINI Deals</title>
+<title>MINI Deals — MAXIFY</title>
+<link rel="icon" type="image/png" href="images/maxify.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
-
-<body>
-
+<body class="page-mini-deals">
 <header class="site-header">
-<div class="container header-inner">
-
-            <a href="index.html" class="brand">
-                <img src="images/logo.png" alt="MAXIFY Logo" class="brand-logo">
-                <span class="brand-name">MAXIFY</span>
-            </a>
-
-<a href="index.html" class="btn btn-primary">
-← Back to Home
-</a>
-
-</div>
+    <div class="container header-inner">
+        <a href="index.html" class="brand">
+            <img src="images/maxify.png" alt="MAXIFY" class="brand-logo">
+        </a>
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" placeholder="Search products...">
+                <button class="search-btn">Search</button>
+            </div>
+        </div>
+        <div class="header-actions">
+            <a href="index.html" class="btn btn-outline">Home</a>
+            <button id="cartBtn" class="btn btn-cart">Bag <span id="cartCount" class="cart-count">0</span></button>
+        </div>
+    </div>
 </header>
 
-<section class="hero" style="padding:70px 0;">
-<div class="container">
-<h1>💙 MINI Deals</h1>
-<p>Everyday savings for smart shoppers.</p>
-</div>
+<section class="editorial-hero mini-deals-hero">
+    <div class="container editorial-hero-inner">
+        <h1>MINI Deals</h1>
+        <p>Small prices. Unexpected finds.</p>
+    </div>
 </section>
 
 <section class="container section">
-
-<h2 class="section-title">
-Budget Friendly Products
-</h2>
-
-<div class="product-grid">
-
-<div class="product-card">
-<div class="product-image">⌨️</div>
-<div class="product-info">
-<h3>Wireless Keyboard</h3>
-<p class="product-price">₹799</p>
-<p>Save 15%</p>
-<button class="btn btn-primary btn-block">Buy Now</button>
-</div>
-</div>
-
-<div class="product-card">
-<div class="product-image">🖱️</div>
-<div class="product-info">
-<h3>Gaming Mouse</h3>
-<p class="product-price">₹599</p>
-<p>Save 20%</p>
-<button class="btn btn-primary btn-block">Buy Now</button>
-</div>
-</div>
-
-<div class="product-card">
-<div class="product-image">💡</div>
-<div class="product-info">
-<h3>Smart LED Bulb</h3>
-<p class="product-price">₹299</p>
-<p>Save 10%</p>
-<button class="btn btn-primary btn-block">Buy Now</button>
-</div>
-</div>
-
-<div class="product-card">
-<div class="product-image">🔋</div>
-<div class="product-info">
-<h3>Power Bank</h3>
-<p class="product-price">₹999</p>
-<p>Save 25%</p>
-<button class="btn btn-primary btn-block">Buy Now</button>
-</div>
-</div>
-
-</div>
-
+    <div id="miniDealsGrid" class="product-grid product-grid--compact"></div>
 </section>
 
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/products.js"></script>
+<script src="js/interactions.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('miniDealsGrid');
+    const items = MAXIFY_PRODUCTS.getByCollection('mini-deals');
+    grid.innerHTML = items.map(p => MAXIFY_PRODUCTS.renderProductCard(p, { compact: true })).join('');
+    MAXIFY_PRODUCTS.bindAddToCart(grid);
+    MAXIFY_UTILS.bindHeaderActions();
+    MAXIFY_UTILS.refreshCartBadge();
+});
+</script>
 </body>
 </html>
