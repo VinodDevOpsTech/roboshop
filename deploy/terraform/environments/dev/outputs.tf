@@ -57,3 +57,33 @@ output "s3_bucket_name" {
   description = "S3 bucket name for frontend"
   value       = module.s3.frontend_bucket_id
 }
+
+output "domain_name" {
+  description = "Domain name"
+  value       = var.domain_name
+}
+
+output "frontend_url" {
+  description = "Frontend URL"
+  value       = "https://www.${var.domain_name}"
+}
+
+output "api_url" {
+  description = "API URL"
+  value       = "https://api.${var.domain_name}"
+}
+
+output "cloudfront_domain_name" {
+  description = "CloudFront domain name"
+  value       = module.cloudfront.cloudfront_domain_name
+}
+
+output "alb_dns_name" {
+  description = "ALB DNS name"
+  value       = module.alb.alb_dns_name
+}
+
+output "certificate_arn" {
+  description = "ACM Certificate ARN"
+  value       = module.acm.alb_certificate_arn
+}

@@ -30,6 +30,8 @@ services:
       - MONGO_URL=${CATALOGUE_MONGO_URL}
       - NODE_ENV=${NODE_ENV:-development}
       - PORT=8080
+      - BASE_URL=${API_URL}/catalogue
+      - FRONTEND_URL=${FRONTEND_URL}
     depends_on:
       mongodb:
         condition: service_healthy
@@ -56,6 +58,8 @@ services:
       - NODE_ENV=${NODE_ENV:-development}
       - PORT=8080
       - JWT_SECRET=${JWT_SECRET}
+      - BASE_URL=${API_URL}/users
+      - FRONTEND_URL=${FRONTEND_URL}
     depends_on:
       mongodb:
         condition: service_healthy
@@ -84,6 +88,8 @@ services:
       - CATALOGUE_PORT=${CART_CATALOGUE_PORT}
       - NODE_ENV=${NODE_ENV:-development}
       - PORT=8080
+      - BASE_URL=${API_URL}/cart
+      - FRONTEND_URL=${FRONTEND_URL}
     depends_on:
       redis:
         condition: service_healthy
@@ -114,6 +120,8 @@ services:
       - RABBITMQ_PORT=${SHIPPING_RABBITMQ_PORT}
       - APP_ENV=${NODE_ENV:-development}
       - PORT=8080
+      - BASE_URL=${API_URL}/shipping
+      - FRONTEND_URL=${FRONTEND_URL}
     depends_on:
       mysql:
         condition: service_healthy
@@ -141,6 +149,8 @@ services:
       - APP_ENV=${NODE_ENV:-development}
       - PORT=8080
       - PAYMENT_GATEWAY_API_KEY=${PAYMENT_GATEWAY_API_KEY}
+      - BASE_URL=${API_URL}/payment
+      - FRONTEND_URL=${FRONTEND_URL}
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -167,6 +177,8 @@ services:
       - MYSQL_DB=${ORDER_MYSQL_DB}
       - APP_ENV=${NODE_ENV:-development}
       - PORT=8080
+      - BASE_URL=${API_URL}/orders
+      - FRONTEND_URL=${FRONTEND_URL}
     depends_on:
       mysql:
         condition: service_healthy
@@ -190,6 +202,8 @@ services:
       - AI_PROVIDER_API_KEY=${AI_PROVIDER_API_KEY}
       - APP_ENV=${NODE_ENV:-development}
       - PORT=8080
+      - BASE_URL=${API_URL}/ai
+      - FRONTEND_URL=${FRONTEND_URL}
     networks:
       - maxify-net
     restart: unless-stopped

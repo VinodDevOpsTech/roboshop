@@ -77,5 +77,43 @@ variable "tags" {
     Project     = "MAXIFY"
     Environment = "dev"
     ManagedBy   = "Terraform"
+variable "tags" {
+  description = "Tags to apply to all resources"
+  type        = map(string)
+  default     = {
+    Project     = "MAXIFY"
+    Environment = "dev"
+    ManagedBy   = "Terraform"
+    Domain      = "maxdevopstech.online"
+  }
+}
+
+# ==========================================================================
+# Domain Configuration
+# ==========================================================================
+variable "domain_name" {
+  description = "Domain name for the application"
+  type        = string
+  default     = "maxdevopstech.online"
+}
+
+variable "subdomain" {
+  description = "Subdomain for frontend"
+  type        = string
+  default     = "www"
+}
+
+variable "api_subdomain" {
+  description = "Subdomain for API"
+  type        = string
+  default     = "api"
+}
+
+variable "cloudfront_price_class" {
+  description = "CloudFront price class"
+  type        = string
+  default     = "PriceClass_100"
+}
+
   }
 }

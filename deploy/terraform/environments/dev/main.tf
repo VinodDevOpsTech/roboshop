@@ -152,4 +152,60 @@ resource "aws_sns_topic_subscription" "alarm_email" {
   topic_arn = aws_sns_topic.alarms.arn
   protocol  = "email"
   endpoint  = var.alarm_email
+
+# ==========================================================================
+# Domain & CDN Configuration
+# ==========================================================================
+
+# S3 Module for Frontend
+module "s3" {
+  source = "../../modules/s3"
+  
+  project_name = var.project_name
+  environment  = var.environment
+  enable_versioning = true
+  tags = var.tags
+}
+
+# ACM Certificate for SSL
+module "acm" {
+  source = "../../modules/acm"
+  
+  project_name = var.project_name
+  environment  = var.environment
+  domain_name  = var.domain_name
+  subdomain    = var.subdomain
+  tags        = var.tags
+}
+
+# CloudFront CDN
+module "cloudfront" {
+  source = "../../modules/cloudfront"
+  
+  project_name = var.project_name
+  environment  = var.environment
+  s3_bucket_id = module.s3.frontend_bucket_id
+  s3_bucket_arn = module.s3.frontend_bucket_arn
+  s3_bucket_regional_domain_name = module.s3.frontend_bucket_regional_domain_name
+  certificate_arn = module.acm.alb_certificate_arn
+  domain_name = var.domain_name
+  price_class = var.cloudfront_price_class
+  tags        = var.tags
+}
+
+# Route53 DNS
+module "route53" {
+  source = "../../modules/route53"
+  
+  project_name = var.project_name
+  environment  = var.environment
+  domain_name  = var.domain_name
+  subdomain    = var.api_subdomain
+  alb_dns_name = module.alb.alb_dns_name
+  alb_zone_id  = module.alb.alb_zone_id
+  cloudfront_domain_name = module.cloudfront.cloudfront_domain_name
+  cloudfront_zone_id     = module.cloudfront.cloudfront_zone_id
+  tags        = var.tags
+}
+
 }
