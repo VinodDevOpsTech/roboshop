@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product — MAXIFY</title>
+    <link rel="icon" type="image/png" href="images/maxify.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-product-detail">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/maxify.png" alt="MAXIFY" class="brand-logo">
+            </a>
+            <nav class="discover-nav" aria-label="MAXIFY utilities">
+                <a href="bundle-builder.html">Bundle</a>
+                <a href="gift-studio.html">Gifts</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="orders.html">Orders</a>
+            </nav>
+            <div class="header-actions">
+                <button id="cartBtn" class="btn btn-cart">Bag <span id="cartCount" class="cart-count">0</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container checkout-layout">
+        <div id="productDetail"></div>
+
+        <section class="product-intelligence-grid">
+            <div class="summary-card">
+                <h3>Product Passport</h3>
+                <div id="productPassport"></div>
+            </div>
+            <div class="summary-card">
+                <h3>Trust Score</h3>
+                <div id="trustScore"></div>
+            </div>
+            <div class="summary-card">
+                <h3>Price Intelligence</h3>
+                <div id="priceIntelligence"></div>
+            </div>
+            <div class="summary-card">
+                <h3>Review Intelligence</h3>
+                <div id="reviewIntelligence"></div>
+            </div>
+        </section>
+
+        <section class="container section">
+            <div class="section-heading">
+                <div><p class="eyebrow">YOU MAY ALSO LIKE</p><h2>Related products</h2></div>
+            </div>
+            <div id="relatedProducts" class="product-grid"></div>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/products.js"></script>`n    <script src="js/assistant.js"></script>
+    <script src="js/services.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/product-detail.js"></script>
+    <script src="js/interactions.js"></script>
+</body>
+</html>

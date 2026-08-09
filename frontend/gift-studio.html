@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Studio — MAXIFY</title>
+    <link rel="icon" type="image/png" href="images/maxify.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-gift-studio">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/maxify.png" alt="MAXIFY" class="brand-logo">
+            </a>
+            <nav class="discover-nav" aria-label="MAXIFY utilities">
+                <a href="bundle-builder.html">Bundle Builder</a>
+                <a href="gift-studio.html">Gift Studio</a>
+                <a href="drop-calendar.html">Drop Calendar</a>
+                <a href="member-lounge.html">Member Lounge</a>
+            </nav>
+            <div class="header-actions">
+                <button id="cartBtn" class="btn btn-cart">Bag <span id="cartCount" class="cart-count">0</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="discover-hero">
+            <div class="container">
+                <p class="eyebrow">GIFT STUDIO</p>
+                <h1>Gifting, thoughtfully edited.</h1>
+                <p class="discover-lede">Choose an occasion and a budget. We'll guide you to suitable catalogue picks.</p>
+                <p class="data-note">Gift suggestions are catalog filters, not a gift-personality analysis. Personalised gifting starts when a gifting API is connected.</p>
+            </div>
+        </section>
+
+        <section class="container section">
+            <form id="giftForm" class="gift-form">
+                <label>
+                    Recipient / Occasion
+                    <select id="giftOccasion" aria-label="Occasion">
+                        <option value="birthday">Birthday</option>
+                        <option value="anniversary">Anniversary</option>
+                        <option value="festival">Festival</option>
+                        <option value="thanks">Thank You</option>
+                        <option value="corporate">Corporate Gift</option>
+                    </select>
+                </label>
+                <label>
+                    Budget
+                    <select id="giftBudget" aria-label="Budget">
+                        <option value="0">Any budget</option>
+                        <option value="1000">Under ₹1,000</option>
+                        <option value="5000">Under ₹5,000</option>
+                        <option value="20000">Under ₹20,000</option>
+                        <option value="50000">Under ₹50,000</option>
+                    </select>
+                </label>
+                <button type="submit" class="btn btn-primary btn-shine btn-premium">Curate Gifts</button>
+            </form>
+
+            <div id="occasionPicker" class="occasion-picker" aria-label="Quick occasions"></div>
+
+            <div id="giftEmpty" class="smart-empty" hidden>
+                <strong>No matches in this budget.</strong>
+                <span>Try increasing the budget or choosing a different occasion.</span>
+            </div>
+            <div id="giftResults" class="product-grid"></div>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/products.js"></script>`n    <script src="js/assistant.js"></script>
+    <script src="js/services.js"></script>
+    <script src="js/gift-studio.js"></script>
+    <script src="js/interactions.js"></script>
+</body>
+</html>

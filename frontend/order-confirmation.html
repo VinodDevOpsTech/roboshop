@@ -27,7 +27,7 @@
             <h1>Payment Complete</h1>
             <p class="confirmation-sub">Your order is confirmed.</p>
             <p class="confirmation-order" id="orderId">Order #MAX-00000</p>
-            <p class="confirmation-delivery">Estimated delivery<br><strong id="deliveryDate">—</strong></p>
+            <p class="confirmation-delivery">Delivery update<br><strong id="deliveryDate">Awaiting shipment confirmation</strong></p>
             <a href="index.html" class="btn btn-primary btn-shine btn-premium" id="trackBtn">Track Order</a>
             <a href="index.html" class="btn btn-outline">Continue Shopping</a>
         </div>
@@ -44,7 +44,7 @@
                 return;
             }
             document.getElementById('orderId').textContent = 'Order #' + order.orderId;
-            document.getElementById('deliveryDate').textContent = order.estimatedDelivery || 'Within 5 business days';
+            document.getElementById('deliveryDate').textContent = order.estimatedDelivery || 'Awaiting shipment confirmation';
         });
     </script>
 </body>

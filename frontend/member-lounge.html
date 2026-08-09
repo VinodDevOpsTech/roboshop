@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Lounge — MAXIFY</title>
+    <link rel="icon" type="image/png" href="images/maxify.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-member-lounge">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand">
+                <img src="images/maxify.png" alt="MAXIFY" class="brand-logo">
+            </a>
+            <nav class="discover-nav" aria-label="MAXIFY utilities">
+                <a href="bundle-builder.html">Bundle Builder</a>
+                <a href="gift-studio.html">Gift Studio</a>
+                <a href="drop-calendar.html">Drop Calendar</a>
+                <a href="member-lounge.html">Member Lounge</a>
+            </nav>
+            <div class="header-actions">
+                <button id="cartBtn" class="btn btn-cart">Bag <span id="cartCount" class="cart-count">0</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="discover-hero">
+            <div class="container">
+                <p class="eyebrow">MEMBER LOUNGE</p>
+                <h1>A membership that rewards real moments.</h1>
+                <p class="discover-lede">Explore MAXIFY membership tiers and their stated benefits. Your live status connects when your account service is available.</p>
+                <p class="data-note">Tiers shown here define the membership framework. Actual tier, MAX Points, and benefits appear only when connected to the account service.</p>
+            </div>
+        </section>
+
+        <section class="container section">
+            <div id="memberStatus" class="member-status"></div>
+        </section>
+
+        <section class="container section">
+            <div class="section-heading">
+                <div><p class="eyebrow">MEMBERSHIP TIERS</p><h2>A clear path, honestly described.</h2></div>
+                <p>Each tier's benefits are defined by stated business rules.</p>
+            </div>
+            <div id="tierList" class="tier-grid"></div>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/products.js"></script>`n    <script src="js/assistant.js"></script>
+    <script src="js/services.js"></script>
+    <script src="js/member-lounge.js"></script>
+    <script src="js/interactions.js"></script>
+</body>
+</html>

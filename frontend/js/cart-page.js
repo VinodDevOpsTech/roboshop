@@ -68,6 +68,31 @@
             <div class="summary-row"><span>Taxes (est.)</span><span>${UTILS.formatRupee(summary.tax)}</span></div>
             <div class="summary-row summary-total"><span>Total</span><span>${UTILS.formatRupee(summary.total)}</span></div>
         `;
+        renderDeliveryIntelligence(summary);
+    }
+
+    function renderDeliveryIntelligence(summary) {
+        const el = document.getElementById('deliveryIntelligence');
+        if (!el) return;
+        // Delivery estimates are only shown when a real Shipping API provides them.
+        // This is an honest provider-pending state — no fabricated dates.
+        const cutoff = new Date();
+        cutoff.setHours(18, 0, 0, 0);
+        const now = new Date();
+        const diffMs = cutoff - now;
+        const withinCutoff = diffMs > 0;
+        const hours = Math.max(0, Math.floor(diffMs / 3600000));
+        const mins = Math.max(0, Math.floor((diffMs % 3600000) / 60000));
+
+        el.innerHTML = `
+            <div class="delivery-intel">
+                <p class="eyebrow">DELIVERY INTELLIGENCE</p>
+                ${withinCutoff
+                    ? `<p class="delivery-cutoff">Order within <strong>${hours}h ${mins}m</strong> for today's dispatch window.</p>`
+                    : `<p class="delivery-cutoff">Today's dispatch window has closed. Orders will be processed tomorrow.</p>`}
+                <p class="payment-hint">Estimated arrival is shown only when the Shipping API provides it. No delivery dates are fabricated.</p>
+            </div>
+        `;
     }
 
     function bindEvents() {

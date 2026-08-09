@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover — MAXIFY</title>
+    <link rel="icon" type="image/png" href="images/maxify.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-discover">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand"><img src="images/maxify.png" alt="MAXIFY" class="brand-logo"></a>
+            <nav class="discover-nav" aria-label="Discover sections"><a href="#finder">Finder</a><a href="#compare">Compare</a><a href="#rewards">Rewards</a></nav>
+            <a class="btn btn-cart" href="cart.html">Bag <span id="cartCount" class="cart-count">0</span></a>
+        </div>
+    </header>
+    <main>
+        <section class="discover-hero">
+            <div class="container">
+                <p class="eyebrow">MAXIFY DISCOVER</p>
+                <h1>Less searching. Better decisions.</h1>
+                <p class="discover-lede">A calm, guided way to find products from the catalog you can actually see and compare.</p>
+                <p class="data-note">Recommendations on this page are rule-based from the demo catalog. No product claims, live stock, ratings or delivery promises are inferred.</p>
+            </div>
+        </section>
+
+        <section id="finder" class="container discovery-section">
+            <div class="section-heading"><div><p class="eyebrow">SMART PRODUCT FINDER</p><h2>Start in your own words</h2></div><p>We turn a short request into simple, editable requirements.</p></div>
+            <form id="finderForm" class="finder-shell">
+                <label class="sr-only" for="finderInput">Describe what you need</label>
+                <input id="finderInput" autocomplete="off" placeholder="e.g. headphones under ₹5,000 for coding and gaming">
+                <button class="btn btn-primary" type="submit">Find products</button>
+            </form>
+            <div id="finderRequirements" class="requirement-chips" aria-live="polite"></div>
+            <div class="finder-controls">
+                <label>Category <select id="categoryFilter"><option value="">All categories</option></select></label>
+                <label>Budget <select id="budgetFilter"><option value="">Any budget</option><option value="1000">Under ₹1,000</option><option value="5000">Under ₹5,000</option><option value="25000">Under ₹25,000</option><option value="50000">Under ₹50,000</option></select></label>
+                <button id="clearFinder" class="btn btn-outline" type="button">Clear filters</button>
+            </div>
+            <div id="finderEmpty" class="smart-empty" hidden></div>
+            <div id="finderResults" class="product-grid"></div>
+        </section>
+
+        <section class="container discovery-section visual-search">
+            <div class="section-heading"><div><p class="eyebrow">VISUAL PRODUCT SEARCH</p><h2>Bring an image when words are not enough</h2></div><p>Ready for a vision provider when one is connected.</p></div>
+            <label id="visualDropzone" class="visual-dropzone" for="visualInput"><input id="visualInput" type="file" accept="image/*" capture="environment"><span class="visual-icon">⌁</span><strong>Drop an image or choose a photo</strong><small>Camera input is available on supported devices.</small></label>
+            <div id="visualStatus" class="visual-status">Visual matching is not connected in this demo. Your image stays in this browser and no similarity score is shown.</div>
+        </section>
+
+        <section id="compare" class="container discovery-section">
+            <div class="section-heading"><div><p class="eyebrow">MAXIFY COMPARE</p><h2>Compare what matters</h2></div><p>Select two to four catalog items. Prices are the only comparison attribute currently available.</p></div>
+            <div id="compareTray" class="compare-tray"><span>Choose 2–4 products from Finder or Concierge.</span></div>
+            <div id="comparisonOutput"></div>
+        </section>
+
+        <section id="personalized" class="container discovery-section personal-section">
+            <div class="section-heading"><div><p class="eyebrow">JUST FOR YOU</p><h2 id="personalTitle">A considered starting point</h2></div><p id="personalCopy">Sign in and use MAXIFY to unlock recommendations based on legitimate activity.</p></div>
+            <div id="personalResults" class="product-grid"></div>
+        </section>
+
+        <section id="rewards" class="rewards-section"><div class="container rewards-layout"><div><p class="eyebrow">MAXIFY REWARDS</p><h2>Benefits that follow real moments.</h2><p>Earn MAX Points through eligible purchases and verified contributions. Rewards are shown only when a connected account service provides them.</p></div><div id="rewardsCard" class="rewards-card"></div></div></section>
+    </main>
+    <script src="js/config.js"></script><script src="js/api.js"></script><script src="js/auth.js"></script><script src="js/cart.js"></script><script src="js/utils.js"></script><script src="js/products.js"></script><script src="js/services.js"></script><script src="js/intelligence.js"></script><script src="js/assistant.js"></script><script src="js/interactions.js"></script>
+</body>
+</html>

@@ -30,8 +30,7 @@
                 { id: 'cards', name: 'Cards', tagline: 'Credit / Debit', options: { types: ['credit', 'debit'] } },
                 { id: 'netbanking', name: 'Net Banking', tagline: 'Choose your bank', options: {} },
                 { id: 'cod', name: 'Cash on Delivery', tagline: 'Pay when your order arrives', options: { eligible: amount <= 50000 } },
-                { id: 'gift_card', name: 'MAXIFY Gift Card', tagline: 'Redeem your gift card', options: {} },
-                { id: 'rewards', name: 'MAXIFY Rewards', tagline: 'Use your reward points', options: {} },
+                { id: 'gift_card', name: 'MAXIFY Gift Card', tagline: 'Redeem an eligible gift card', options: {} },
             ],
         };
     }
@@ -103,8 +102,6 @@
                 return '<p class="payment-hint">Pay in cash when your order is delivered</p>';
             case 'gift_card':
                 return `<input type="text" class="payment-input" id="giftCardCode" placeholder="Enter gift card code" aria-label="Gift card code">`;
-            case 'rewards':
-                return `<label class="rewards-toggle"><input type="checkbox" id="useRewards"> Apply MAXIFY Rewards (up to ₹500)</label>`;
             default:
                 return '<p class="payment-hint">Select to continue with this method</p>';
         }
@@ -191,8 +188,6 @@
         }
 
         const userId = UTILS.getCheckoutUserId();
-        const rewardsApplied = document.getElementById('useRewards')?.checked ? Math.min(500, summary.total) : 0;
-
         const payload = {
             cart: {
                 items: summary.items,
@@ -203,10 +198,8 @@
                 amount: summary.total,
                 currency: 'INR',
                 details: collectPaymentDetails(),
-                rewards_applied: rewardsApplied,
             },
             address,
-            estimated_delivery: UTILS.formatDate(UTILS.addDays(5)),
         };
 
         CHECKOUT.savePayment(payload.payment);
@@ -216,7 +209,7 @@
             if (result.success) {
                 CHECKOUT.saveLastOrder({
                     orderId: result.order_id,
-                    estimatedDelivery: result.estimated_delivery || UTILS.formatDate(UTILS.addDays(5)),
+                    estimatedDelivery: result.estimated_delivery || null,
                     total: summary.total,
                     items: summary.items,
                 });

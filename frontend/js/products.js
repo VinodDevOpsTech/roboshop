@@ -32,9 +32,9 @@
         'new-arrivals': { title: 'New Arrivals', tagline: 'Fresh picks just landed', layout: 'grid' },
         'limited-edition': { title: 'Limited Edition', tagline: 'Exclusive releases', layout: 'editorial' },
         'editors-picks': { title: "Editor's Picks", tagline: "The pieces we're loving this week.", layout: 'story' },
-        'trending': { title: 'Trending Now', tagline: 'Popular with MAXIFY customers', layout: 'grid' },
-        'best-sellers': { title: 'Best Sellers', tagline: 'Customer favourites', layout: 'grid' },
-        'just-for-you': { title: 'Just For You', tagline: 'Curated for your taste', layout: 'grid' },
+        'trending': { title: 'Trending Now', tagline: 'A current catalog edit', layout: 'grid' },
+        'best-sellers': { title: 'Best Sellers', tagline: 'A focused catalog selection', layout: 'grid' },
+        'just-for-you': { title: 'Just For You', tagline: 'Sign in to personalise this selection', layout: 'grid' },
         'exclusive-drops': { title: 'Exclusive Drops', tagline: 'Limited availability', layout: 'editorial' },
         'weekend-edit': { title: 'Weekend Edit', tagline: 'Leisure, refined', layout: 'compact' },
         'premium-picks': { title: 'Premium Picks', tagline: 'The finest selection', layout: 'exclusive' },
@@ -75,7 +75,7 @@
                     <button class="quick-view-btn btn btn-outline btn-sm" data-id="${U.escapeHtml(product.id)}">Quick View</button>
                 </div>
                 <div class="product-info">
-                    <h3 class="product-name">${U.escapeHtml(product.name)}</h3>
+                    <h3 class="product-name"><a href="product-detail.html?id=${U.escapeHtml(product.id)}" class="product-name-link">${U.escapeHtml(product.name)}</a></h3>
                     <p class="product-price">${U.formatRupee(product.price)} ${discount}</p>
                     <button class="btn btn-primary btn-block btn-shine btn-premium"
                         data-action="add-to-cart"

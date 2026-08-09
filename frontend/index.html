@@ -12,7 +12,7 @@
 </head>
     <body>
         <div class="announcement-bar">
-    Free shipping on orders above ₹999 · Secure payments · Trusted by 1 million+ customers
+    Curated discovery · Secure checkout architecture · Clear product information
         </div>
         <header class="site-header">
         <div class="container header-inner">
@@ -26,11 +26,18 @@
                         id="searchInput"
                         placeholder="Search products..."
                     >
-                    <button class="search-btn">
+                    <button class="search-btn" id="smartSearchBtn" type="button">
                         🔍 Search
                     </button>
                 </div>
             </div>
+            <a class="header-discover" href="discover.html">Discover</a>
+            <nav class="discover-nav" aria-label="MAXIFY utilities">
+                <a href="bundle-builder.html">Bundle</a>
+                <a href="gift-studio.html">Gifts</a>
+                <a href="member-lounge.html">Members</a>
+                <a href="wishlist.html">Wishlist</a>
+            </nav>
             <div class="header-actions">
             <button id="loginBtn" class="btn btn-outline">
                 Sign In
@@ -49,35 +56,18 @@
         </header>
 
         <main>
+
         <section class="hero">
             <div class="container hero-inner">
+            <p class="eyebrow hero-eyebrow">MAXIFY</p>
             <h1>Elevate Your Shopping Experience</h1>
-            <div class="hero-stats">
-            <div>
-                <h2>10K+</h2>
-                <span>Premium Products</span>
-            </div>
-
-            <div>
-                <h2>1M+</h2>
-                <span>Happy Customers</span>
-            </div>
-
-            <div>
-                <h2>24/7</h2>
-                <span>Customer Support</span>
-            </div>
-
-            <div>
-                <h2>99%</h2>
-                <span>Positive Reviews</span>
-            </div>
-
-        </div>
-
-            <p>
-                Explore thousands of premium products across electronics, 
-                fashion, home, sports, and beauty—all in one place.
+            <p class="hero-lede">
+                Curated discovery. Clear product context. Flexible, service-ready
+                architecture — shopping, your way.
+            </p>
+            <p class="hero-sub">
+                Explore premium products across electronics, fashion, home, sports,
+                and beauty — all in one place.
             </p>
             <button
                 class="btn btn-cta btn-shine btn-premium"
@@ -197,10 +187,21 @@
         <script src="js/cart.js"></script>
         <script src="js/utils.js"></script>
         <script src="js/products.js"></script>
+        <script src="js/services.js"></script>
+        <script src="js/assistant.js"></script>
         <script src="js/checkout.js"></script>
         <script src="js/app.js"></script>
         <script src="js/interactions.js"></script>
         <script>
+            (function () {
+                const input = document.getElementById('searchInput');
+                const openSearch = function () {
+                    const query = (input.value || '').trim();
+                    window.location.href = 'discover.html' + (query ? '?q=' + encodeURIComponent(query) : '#finder');
+                };
+                document.getElementById('smartSearchBtn').addEventListener('click', openSearch);
+                input.addEventListener('keydown', function (event) { if (event.key === 'Enter') openSearch(); });
+            })();
             (function () {
                 const el = document.getElementById('maxCountdown');
                 if (!el) return;
