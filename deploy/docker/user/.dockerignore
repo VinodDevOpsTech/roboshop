@@ -1,0 +1,17 @@
+# Git
+.git
+.gitignore
+README.md
+
+# Dependencies
+node_modules
+npm-debug.log
+
+# Development
+*.md
+.env
+.env.*
+
+# Docker
+Dockerfile
+.dockerignore

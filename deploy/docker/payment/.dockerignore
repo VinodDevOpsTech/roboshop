@@ -1,0 +1,23 @@
+# Git
+.git
+.gitignore
+README.md
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv
+
+# Development
+*.md
+.env
+.env.*
+
+# Docker
+Dockerfile
+.dockerignore

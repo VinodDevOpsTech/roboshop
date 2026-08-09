@@ -1,0 +1,24 @@
+# MAXIFY Development Environment Variables Example
+# Copy this file to terraform.tfvars and fill in your real values
+# IMPORTANT: Never commit terraform.tfvars to version control!
+
+# AWS Configuration
+aws_region = "us-east-1"
+
+# Database Credentials
+db_master_username = "admin"
+db_master_password = "CHANGE_ME_USE_STRONG_PASSWORD"
+
+mongodb_username = "maxify_user"
+mongodb_password = "CHANGE_ME_USE_STRONG_PASSWORD"
+
+# Redis Configuration
+redis_auth_token = "CHANGE_ME_USE_STRONG_REDIS_TOKEN"
+
+# Application Secrets
+jwt_secret              = "CHANGE_ME_USE_STRONG_JWT_SECRET"
+payment_gateway_api_key  = "CHANGE_ME_USE_REAL_PAYMENT_API_KEY"
+ai_provider_api_key      = "CHANGE_ME_USE_REAL_AI_API_KEY"
+
+# Alarm Configuration
+alarm_email = "dev-alerts@maxify.com"

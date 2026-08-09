@@ -1,0 +1,73 @@
+# Git
+.git
+.gitignore
+README.md
+
+# Documentation
+*.md
+docs/
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile
+docker-compose*.yml
+
+# Terraform
+deploy/
+*.tf
+.terraform/
+
+# Ansible
+ansible/
+
+# Kubernetes
+kubernetes/
+helm/
+
+# Scripts
+scripts/
+
+# Tests
+test/
+coverage/
+
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# CI/CD
+.github/
+
+# Database
+databases/
+# Git
+.git
+.gitignore
+README.md
+
+# Node/OS
+node_modules
+npm-debug.log
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile
+.dockerignore
+
+# Development files
+*.md
+!README.md

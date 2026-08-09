@@ -1,0 +1,29 @@
+# Terraform files
+*.tfstate
+*.tfstate.backup
+*.tfplan
+.terraform/
+
+# Sensitive variables - NEVER commit these!
+*.tfvars
+!terraform.tfvars.example
+
+# Override files
+override.tf
+override.tf.json
+*-override.tf
+*-override.tf.json
+
+# CLI configuration
+.terraformrc
+terraform.rc
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Exclude all .tfvars files by default
+*.tfvars
+
+# But include example files
+!*example.tfvars

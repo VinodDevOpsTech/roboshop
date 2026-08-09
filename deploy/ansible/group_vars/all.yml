@@ -1,0 +1,50 @@
+---
+# MAXIFY Common Variables
+
+# Application
+app_user: maxify
+app_base_dir: /opt/maxify
+timezone: UTC
+
+# Packages
+common_packages:
+  - curl
+  - wget
+  - git
+  - vim
+  - htop
+  - net-tools
+  - unzip
+  - jq
+  - python3
+  - python3-pip
+
+# Firewall
+firewall_ports:
+  - 22      # SSH
+  - 80      # HTTP
+  - 443     # HTTPS
+
+# Systemd services
+systemd_services:
+  - ssh
+
+# Docker
+docker_version: "24.0.7"
+docker_compose_version: "2.23.0"
+
+# Nginx
+nginx_user: www-data
+nginx_worker_processes: auto
+nginx_worker_connections: 1024
+
+# Monitoring
+cloudwatch_agent_config_file: /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+
+# Security
+ssh_port: 22
+fail2ban_enabled: true
+ufw_enabled: true
+
+# AWS
+aws_region: us-east-1
