@@ -59,6 +59,11 @@ variable "waf_web_acl_arn" {
   default     = null
 }
 
+variable "domain_name" {
+  description = "Domain name for the CloudFront distribution"
+  type        = string
+}
+
 variable "tags" {
   description = "Tags to apply to all resources"
   type        = map(string)

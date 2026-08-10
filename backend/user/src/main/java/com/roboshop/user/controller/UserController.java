@@ -11,7 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping
+@RequestMapping("/api/user")
 public class UserController {
 
     private final UserService userService;
@@ -33,18 +33,18 @@ public class UserController {
         return ResponseEntity.ok(ApiResponse.success("Login successful", user));
     }
 
-    @GetMapping("/users/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<UserResponse>> getUser(@PathVariable String id) {
         return ResponseEntity.ok(ApiResponse.success("User retrieved", userService.getUserById(id)));
     }
 
-    @PutMapping("/users/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<UserResponse>> updateUser(@PathVariable String id,
             @Valid @RequestBody UserRequest request) {
         return ResponseEntity.ok(ApiResponse.success("User updated", userService.updateUser(id, request)));
     }
 
-    @DeleteMapping("/users/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<ApiResponse<Void>> deleteUser(@PathVariable String id) {
         userService.deleteUser(id);
         return ResponseEntity.ok(ApiResponse.success("User deleted", null));

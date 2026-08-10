@@ -1,0 +1,11 @@
+---
+- name: Install Nginx
+  ansible.builtin.package:
+    name: nginx
+    state: present
+
+- name: Ensure Nginx running
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true

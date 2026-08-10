@@ -1,0 +1,14 @@
+---
+- name: Install Docker prerequisites
+  ansible.builtin.package:
+    name:
+      - ca-certificates
+      - curl
+      - gnupg
+    state: present
+
+- name: Ensure Docker started
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true

@@ -1,11 +1,10 @@
 # Git
 .git
 .gitignore
-README.md
 
 # Documentation
 *.md
-docs/
+!README.md
 
 # IDE
 .vscode
@@ -20,21 +19,22 @@ Thumbs.db
 # Docker
 Dockerfile
 docker-compose*.yml
+.dockerignore
 
 # Terraform
-deploy/
+deploy/terraform
 *.tf
 .terraform/
 
 # Ansible
-ansible/
+deploy/ansible
 
 # Kubernetes
-kubernetes/
-helm/
+deploy/kubernetes
+deploy/helm
 
 # Scripts
-scripts/
+deploy/scripts
 
 # Tests
 test/
@@ -53,21 +53,3 @@ node_modules/
 
 # Database
 databases/
-# Git
-.git
-.gitignore
-README.md
-
-# Node/OS
-node_modules
-npm-debug.log
-.DS_Store
-Thumbs.db
-
-# Docker
-Dockerfile
-.dockerignore
-
-# Development files
-*.md
-!README.md

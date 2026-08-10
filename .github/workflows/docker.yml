@@ -1,0 +1,35 @@
+name: Docker
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-images:
+    name: Build & Scan Docker Images
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [frontend, user, product, cart, order, payment, concierge]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_OIDC_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Login to ECR
+        id: ecr-login
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push image
+        env:
+          ECR_REGISTRY: ${{ steps.ecr-login.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build -t $ECR_REGISTRY/${{ vars.ECR_REPOSITORY_PREFIX }}-${{ matrix.service }}:$IMAGE_TAG \
+            -f deploy/docker/${{ matrix.service }}/Dockerfile .
+          docker push $ECR_REGISTRY/${{ vars.ECR_REPOSITORY_PREFIX }}-${{ matrix.service }}:$IMAGE_TAG

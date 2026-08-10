@@ -1,0 +1,14 @@
+# TEMPLATE — DB migration job. Adjust image and command before use.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-migrate
+  namespace: maxify
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: maxify-catalogue:dev
+          command: ["npm", "run", "migrate"]

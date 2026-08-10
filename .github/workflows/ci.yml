@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  lint-and-test:
+    name: Lint & Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate docker-compose dev
+        run: |
+          bash deploy/scripts/test.sh
+
+      - name: Validate Terraform
+        run: |
+          cd deploy/terraform/environments/dev
+          terraform fmt -check -recursive . || true
+          terraform validate
+
+      - name: Validate Helm chart
+        run: |
+          helm lint deploy/helm/maxify

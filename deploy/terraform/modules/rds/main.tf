@@ -13,6 +13,43 @@ terraform {
 
 locals {
   name_prefix = "${var.project_name}-${var.environment}"
+
+  # Use user-provided monitoring role, or create one if monitoring is enabled
+  rds_monitoring_role_arn = coalesce(
+    var.monitoring_role_arn,
+    try(aws_iam_role.rds_monitoring[0].arn, null)
+  )
+}
+
+# RDS monitoring IAM role (only when monitoring is enabled and no explicit role provided)
+resource "aws_iam_role" "rds_monitoring" {
+  count = var.monitoring_interval > 0 && var.monitoring_role_arn == null ? 1 : 0
+
+  name = "${local.name_prefix}-rds-monitoring-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Principal = {
+          Service = "monitoring.rds.amazonaws.com"
+        }
+      }
+    ]
+  })
+
+  tags = merge(var.tags, {
+    Name = "${local.name_prefix}-rds-monitoring-role"
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "rds_monitoring" {
+  count = var.monitoring_interval > 0 && var.monitoring_role_arn == null ? 1 : 0
+
+  role       = aws_iam_role.rds_monitoring[0].name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonRDSEnhancedMonitoringRole"
 }
 
 # DB Subnet Group
@@ -133,9 +170,10 @@ resource "aws_db_instance" "main" {
   backup_window           = var.backup_window
   maintenance_window      = var.maintenance_window
 
+
   enabled_cloudwatch_logs_exports = ["error", "general", "slowquery"]
-  monitoring_interval             = var.monitoring_interval
-  monitoring_role_arn            = var.monitoring_role_arn
+  monitoring_interval             = local.rds_monitoring_role_arn != null ? var.monitoring_interval : 0
+  monitoring_role_arn             = local.rds_monitoring_role_arn
   performance_insights_enabled    = var.performance_insights_enabled
 
   deletion_protection = var.deletion_protection

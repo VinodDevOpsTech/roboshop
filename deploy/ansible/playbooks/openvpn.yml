@@ -1,0 +1,12 @@
+---
+# MAXIFY OpenVPN server playbook (optional administrative access).
+- name: Provision OpenVPN
+  hosts: openvpn_hosts
+  become: true
+  tasks:
+    - name: Install OpenVPN
+      ansible.builtin.package:
+        name:
+          - openvpn
+          - easy-rsa
+        state: present

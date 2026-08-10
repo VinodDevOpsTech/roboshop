@@ -21,9 +21,3 @@ terraform.rc
 # Crash logs
 crash.log
 crash.*.log
-
-# Exclude all .tfvars files by default
-*.tfvars
-
-# But include example files
-!*example.tfvars

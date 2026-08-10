@@ -93,3 +93,9 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "target_group_arns" {
+  description = "Map of service names to ALB target group ARNs"
+  type        = map(string)
+  default     = {}
+}

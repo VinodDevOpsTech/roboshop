@@ -78,11 +78,6 @@ output "cloudfront_domain_name" {
   value       = module.cloudfront.cloudfront_domain_name
 }
 
-output "alb_dns_name" {
-  description = "ALB DNS name"
-  value       = module.alb.alb_dns_name
-}
-
 output "certificate_arn" {
   description = "ACM Certificate ARN"
   value       = module.acm.alb_certificate_arn

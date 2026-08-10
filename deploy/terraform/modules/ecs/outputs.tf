@@ -33,9 +33,9 @@ output "service_arns" {
   value       = { for k, v in aws_ecs_service.services : k => v.arn }
 }
 
-output "target_group_arns" {
-  description = "ARNs of all target groups"
-  value       = { for k, v in aws_lb_target_group.services : k => v.arn }
+output "task_definition_arns" {
+  description = "ARNs of all ECS task definitions"
+  value       = { for k, v in aws_ecs_task_definition.services : k => v.arn }
 }
 
 output "log_group_names" {

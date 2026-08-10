@@ -1,0 +1,51 @@
+name: Terraform
+
+on:
+  push:
+    paths: ['deploy/terraform/**']
+  pull_request:
+    paths: ['deploy/terraform/**']
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Format & Validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: deploy/terraform/environments/dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.0
+
+      - name: Cache Terraform plugins
+        uses: actions/cache@v4
+        with:
+          path: ~/.terraform.d/plugin-cache
+          key: ${{ runner.os }}-terraform-${{ hashFiles('**/.terraform.lock.hcl') }}
+          restore-keys: |
+            ${{ runner.os }}-terraform-
+
+      - name: Configure plugin cache
+        run: |
+          mkdir -p ~/.terraform.d/plugin-cache
+          cat <<EOF > ~/.terraformrc
+          provider_installation {
+            filesystem_mirror {
+              path    = "~/.terraform.d/plugin-cache"
+              include = ["registry.terraform.io/*/*"]
+            }
+            direct {}
+          }
+          EOF
+
+      - name: fmt
+        run: terraform fmt -check -recursive
+
+      - name: init
+        run: terraform init -backend=false -upgrade
+
+      - name: validate
+        run: terraform validate

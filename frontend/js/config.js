@@ -14,9 +14,15 @@
     const API_BASE = (function () {
         const protocol = window.location.protocol;
         const host = window.location.hostname || 'localhost';
+        const port = window.location.port;
 
-        // When served over HTTP(S) through Nginx, use the /api/* routes.
-        if (protocol === 'http:' || protocol === 'https:') {
+        // When served by Nginx in production, use the /api/* routes.
+        // Check for Nginx-specific patterns or non-Live-Server ports.
+        const isProduction = (protocol === 'http:' || protocol === 'https:') 
+            && port !== '5500' 
+            && !host.startsWith('127.0.0.1');
+
+        if (isProduction) {
             return {
                 catalogue: '/api/catalogue',
                 user: '/api/user',
@@ -25,10 +31,10 @@
             };
         }
 
-        // Fallback for local file:// testing
+        // Development mode: use direct backend ports
         return {
             catalogue: `http://${host}:8080`,
-            user: `http://${host}:8081`,
+            user: `http://${host}:8080`,
             cart: `http://${host}:8082`,
             payment: `http://${host}:8083`
         };
@@ -47,9 +53,9 @@
             user: {
                 register: '/register',
                 login:    '/login',
-                get:      (id) => `/users/${id}`,
-                update:   (id) => `/users/${id}`,
-                remove:   (id) => `/users/${id}`
+                get:      (id) => `/${id}`,
+                update:   (id) => `/${id}`,
+                remove:   (id) => `/${id}`
             },
             cart: {
                 get:    (userId) => `/cart/${userId}`,

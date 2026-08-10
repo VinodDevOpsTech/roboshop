@@ -1,0 +1,18 @@
+---
+# MAXIFY Nginx reverse proxy playbook.
+- name: Configure Nginx
+  hosts: nginx_hosts
+  become: true
+  vars:
+    server_name: maxdevopstech.online
+  tasks:
+    - name: Install Nginx
+      ansible.builtin.package:
+        name: nginx
+        state: present
+
+    - name: Ensure Nginx running
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true

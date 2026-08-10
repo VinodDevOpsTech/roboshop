@@ -1,0 +1,15 @@
+replicaCount: 1
+
+image:
+  repository: maxify-frontend
+  tag: dev
+  pullPolicy: IfNotPresent
+
+ingress:
+  enabled: true
+  host: dev.maxdevopstech.online
+
+resources:
+  requests:
+    cpu: 128m
+    memory: 256Mi

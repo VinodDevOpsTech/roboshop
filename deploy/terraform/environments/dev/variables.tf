@@ -16,6 +16,30 @@ variable "environment" {
   default     = "dev"
 }
 
+variable "domain_name" {
+  description = "Primary domain name for the application"
+  type        = string
+  default     = "maxdevopstech.online"
+}
+
+variable "subdomain" {
+  description = "Subdomain for the frontend (www)"
+  type        = string
+  default     = "www"
+}
+
+variable "api_subdomain" {
+  description = "Subdomain for the API"
+  type        = string
+  default     = "api"
+}
+
+variable "cloudfront_price_class" {
+  description = "CloudFront price class"
+  type        = string
+  default     = "PriceClass_100"
+}
+
 variable "db_master_username" {
   description = "Database master username"
   type        = string
@@ -73,14 +97,7 @@ variable "alarm_email" {
 variable "tags" {
   description = "Tags to apply to all resources"
   type        = map(string)
-  default     = {
-    Project     = "MAXIFY"
-    Environment = "dev"
-    ManagedBy   = "Terraform"
-variable "tags" {
-  description = "Tags to apply to all resources"
-  type        = map(string)
-  default     = {
+  default = {
     Project     = "MAXIFY"
     Environment = "dev"
     ManagedBy   = "Terraform"
@@ -88,32 +105,3 @@ variable "tags" {
   }
 }
 
-# ==========================================================================
-# Domain Configuration
-# ==========================================================================
-variable "domain_name" {
-  description = "Domain name for the application"
-  type        = string
-  default     = "maxdevopstech.online"
-}
-
-variable "subdomain" {
-  description = "Subdomain for frontend"
-  type        = string
-  default     = "www"
-}
-
-variable "api_subdomain" {
-  description = "Subdomain for API"
-  type        = string
-  default     = "api"
-}
-
-variable "cloudfront_price_class" {
-  description = "CloudFront price class"
-  type        = string
-  default     = "PriceClass_100"
-}
-
-  }
-}

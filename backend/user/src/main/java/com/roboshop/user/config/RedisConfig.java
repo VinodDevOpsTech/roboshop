@@ -7,6 +7,9 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.serializer.StringRedisSerializer;
 import org.springframework.lang.NonNull;
 
+/**
+ * Redis configuration for the user service.
+ */
 @Configuration
 public class RedisConfig {
 

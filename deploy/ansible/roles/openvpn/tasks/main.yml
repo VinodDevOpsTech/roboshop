@@ -1,0 +1,7 @@
+---
+- name: Install OpenVPN
+  ansible.builtin.package:
+    name:
+      - openvpn
+      - easy-rsa
+    state: present

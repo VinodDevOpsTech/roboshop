@@ -15,6 +15,12 @@ locals {
   name_prefix = "${var.project_name}-${var.environment}"
 }
 
+# Data source for Route53 hosted zone
+data "aws_route53_zone" "main" {
+  name         = var.domain_name
+  private_zone = false
+}
+
 # ACM Certificate for ALB (us-east-1 required for CloudFront)
 resource "aws_acm_certificate" "alb" {
   provider          = aws.us_east_1

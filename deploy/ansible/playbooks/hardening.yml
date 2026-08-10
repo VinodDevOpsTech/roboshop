@@ -1,0 +1,26 @@
+---
+# MAXIFY security hardening playbook.
+# Applies baseline OS hardening to managed hosts. Idempotent.
+- name: Harden MAXIFY hosts
+  hosts: all
+  become: true
+  vars:
+    ssh_port: 22
+  tasks:
+    - name: Disable SSH password authentication
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PasswordAuthentication'
+        line: 'PasswordAuthentication no'
+      notify: restart sshd
+
+    - name: Fail2ban installed
+      ansible.builtin.package:
+        name: fail2ban
+        state: present
+
+  handlers:
+    - name: restart sshd
+      ansible.builtin.service:
+        name: sshd
+        state: restarted

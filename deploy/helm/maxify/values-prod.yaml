@@ -1,0 +1,22 @@
+replicaCount: 3
+
+image:
+  repository: maxify-frontend
+  tag: prod
+  pullPolicy: Always
+
+ingress:
+  enabled: true
+  host: maxdevopstech.online
+
+resources:
+  limits:
+    cpu: 1
+    memory: 1Gi
+  requests:
+    cpu: 256m
+    memory: 512Mi
+
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 6

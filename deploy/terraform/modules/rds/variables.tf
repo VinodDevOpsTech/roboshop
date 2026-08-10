@@ -88,7 +88,7 @@ variable "monitoring_interval" {
 variable "monitoring_role_arn" {
   description = "IAM role ARN for RDS monitoring"
   type        = string
-  default     = ""
+  default     = null
 }
 
 variable "performance_insights_enabled" {
